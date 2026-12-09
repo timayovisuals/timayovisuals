@@ -13,7 +13,9 @@
 <style>
 :root{--plum:#1b0f2e;--grape:#34185a;--tang:#ff6a2b;--blush:#ffe1d1;--paper:#f5f1fa;--line:rgba(27,15,46,.14);
 --display:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+button,a,summary,[role=button]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus:not(:focus-visible){outline:none}
 html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--paper);color:var(--plum);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{max-width:100%;display:block}
@@ -88,21 +90,22 @@ section{padding:90px 0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .tab{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--plum);background:transparent;border-radius:999px;padding:.6rem 1.1rem;font:700 .95rem var(--body);cursor:pointer;color:var(--plum)}
 .tab[aria-selected=true]{background:var(--plum);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
-.pc{position:relative;padding:0 12px 12px 0}
+.grid{columns:3 250px;column-gap:20px}
+.pc{position:relative;padding:0 12px 12px 0;break-inside:avoid;margin-bottom:16px}
 .pc.multi::before,.pc.multi::after{content:'';position:absolute;border-radius:22px;z-index:0;inset:0 12px 12px 0}
 .pc.multi::before{background:#d6c8ea;transform:translate(6px,6px)}
 .pc.multi::after{background:#e6dcf3;transform:translate(12px,12px)}
-.card{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#d9cdea;cursor:pointer;border:0;padding:0;transition:transform .2s}
+.card{position:relative;z-index:1;display:block;width:100%;border-radius:22px;overflow:hidden;background:#d9cdea;cursor:pointer;border:0;padding:0;transition:transform .2s}
 .card:hover{transform:translateY(-4px)}
-.card img,.card video{width:100%;height:100%;object-fit:cover}
+.card img,.card video{width:100%;height:auto;display:block}
 .card .ov{position:absolute;inset:auto 0 0 0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(27,15,46,.88));color:#fff;text-align:left;display:grid;gap:6px;justify-items:start}
 .card .ov b{font:700 1.08rem var(--display)}
 .card .cnt{background:var(--tang);color:#fff;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px}
 .empty{border:2px dashed var(--line);border-radius:20px;padding:40px;text-align:center;color:#6e6085}
 .reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
-.reel .pc{flex:0 0 min(300px,72vw);aspect-ratio:9/14;scroll-snap-align:start}
-.reel .card{aspect-ratio:auto;height:100%}
+.reel .pc{flex:0 0 auto;height:min(460px,68vh);margin:0;scroll-snap-align:start;break-inside:auto}
+.reel .card{height:100%;width:auto;min-width:200px}
+.reel .card img,.reel .card video{height:100%;width:auto;max-width:78vw;object-fit:cover}
 .arrows{display:flex;gap:8px;margin-top:12px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--plum);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--plum)}
 .arrows button:first-child .i{rotate:180deg}
@@ -358,9 +361,10 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 fetch('/api/works').then(r=>r.json()).then(w=>{works=Array.isArray(w)?w:[]}).catch(()=>{}).finally(()=>{render();renderTM()});
 
 const isVid=w=>w.type==='motion'||w.type==='video'||w.kind==='video';
-const filesOf=w=>(w.files&&w.files.length?w.files:[{url:w.url,kind:isVid(w)?'video':'image'}]).map(f=>({url:f.url,kind:f.kind||(w.type==='motion'||w.type==='video'?'video':'image')}));
+const filesOf=w=>(w.files&&w.files.length?w.files:[{url:w.url,kind:isVid(w)?'video':'image'}]).map(f=>({url:f.url,w:f.w,h:f.h,kind:f.kind||(w.type==='motion'||w.type==='video'?'video':'image')}));
 const NOUN={design:'designs',motion:'videos',video:'videos',social:'items'};
-const media=(f,alt='')=>f.kind==='video'?`<video muted loop playsinline preload="metadata" src="${esc(f.url)}#t=0.5"></video>`:`<img loading="lazy" src="${esc(f.url)}" alt="${esc(alt)}">`;
+const ar=f=>f.w&&f.h?` style="aspect-ratio:${f.w}/${f.h}"`:'';
+const media=(f,alt='')=>f.kind==='video'?`<video muted loop playsinline preload="metadata" src="${esc(f.url)}#t=0.5"${ar(f)}></video>`:`<img loading="lazy" src="${esc(f.url)}" alt="${esc(alt)}"${ar(f)}>`;
 function card(w){
  const fs=filesOf(w),n=fs.length;
  return `<div class="pc${n>1?' multi':''}"><button class="card" data-id="${w.id}" aria-label="Open ${esc(w.title)}">${media(fs[0],w.title)}<span class="ov"><b>${esc(w.title||'')}</b>${n>1?`<span class="cnt">${n} ${NOUN[w.type]||'items'}</span>`:''}</span></button></div>`;
