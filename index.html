@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timayo David | Timayo Visuals | Design, Motion & Video</title>
+<meta name="description" content="Graphic design, motion design, video editing and social media management for brands that want to be noticed. Fast delivery.">
+<meta property="og:title" content="Timayo David | Timayo Visuals">
+<meta property="og:description" content="Graphic design, motion design, video editing and social media management. Fast delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#1b0f2e;--grape:#34185a;--tang:#ff6a2b;--blush:#ffe1d1;--paper:#f5f1fa;--line:rgba(27,15,46,.14);
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--plum);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.i{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.04;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.5rem;border-radius:999px;font:700 1rem var(--body);border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn-tang{background:var(--tang);color:#fff}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+.btn-dark{background:var(--plum);color:#fff}
+.round{width:48px;height:48px;border-radius:50%;display:inline-grid;place-items:center;border:0;cursor:pointer;flex:none}
+.round .i{width:22px;height:22px}
+.wa{background:#25d366;color:#fff}
+
+/* hero */
+.hero{background:var(--plum);color:#fff;position:relative;overflow:hidden;border-radius:0 0 44px 44px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 45%,rgba(255,106,43,.35),transparent 70%),radial-gradient(50% 60% at 15% 0%,rgba(122,60,200,.35),transparent 70%);pointer-events:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:relative;z-index:3}
+nav .logo{font:800 1.35rem var(--display)}
+nav .links{display:flex;gap:1.6rem;align-items:center}
+nav .links a:not(.round){font-weight:500;opacity:.9}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:20px 0 0;min-height:calc(100svh - 80px);position:relative;z-index:2}
+.hero h1{font-size:clamp(2.5rem,5.8vw,5.2rem);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--tang)}
+.hero p.sub{font-size:clamp(1.05rem,1.7vw,1.25rem);max-width:33em;margin:22px 0 28px;color:rgba(255,255,255,.82)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px;margin:34px 0 40px}
+.proof div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 16px;display:flex;gap:11px;align-items:center}
+.proof .i{color:var(--tang);width:22px;height:22px}
+.proof b{font:800 1.2rem var(--display);display:block;line-height:1.1}
+.proof small{opacity:.75;font-size:.8rem;line-height:1.25;display:block}
+.stage{position:relative;align-self:end;justify-self:center;width:min(520px,100%);aspect-ratio:4/5}
+.stage .halo{position:absolute;inset:8% 6% 0;border-radius:50%;background:radial-gradient(circle,rgba(255,106,43,.55),rgba(255,106,43,0) 68%);filter:blur(10px);transition:transform .2s}
+.stage .ring{position:absolute;inset:14% 10% 4%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.25)}
+.stage img,.stage .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;
+ -webkit-mask-image:radial-gradient(ellipse 62% 66% at 50% 42%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 62% 66% at 50% 42%,#000 58%,transparent 100%)}
+.stage .fallback{display:grid;place-items:center;font:800 8rem var(--display);color:var(--tang)}
+.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--plum);padding:9px 14px 9px 10px;border-radius:14px;font-weight:700;font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .2s;animation:bob 5s ease-in-out infinite}
+.chip .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--tang);color:#fff}
+.chip .ic .i{width:17px;height:17px}
+.chip.c1{left:-2%;top:22%}.chip.c2{right:-3%;top:12%;animation-delay:-1.2s}.chip.c3{left:2%;bottom:20%;animation-delay:-2.4s}.chip.c4{right:0;bottom:26%;animation-delay:-3.6s}
+.chip.on{background:var(--tang);color:#fff;left:50%;bottom:4%;translate:-50% 0;animation:none}
+.chip.on .ic{background:#fff;color:var(--tang)}
+@keyframes bob{50%{translate:0 -8px}}
+
+section{padding:90px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-size:clamp(2rem,4.4vw,3.5rem);max-width:14em}
+.sec-head p{max-width:26em;color:#5a4c70}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc article{border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:280px}
+.svc article:nth-child(1){background:var(--tang);color:#fff}
+.svc article:nth-child(2){background:var(--plum);color:#fff}
+.svc article:nth-child(3){background:var(--blush)}
+.svc article:nth-child(4){background:var(--grape);color:#fff}
+.svc .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.svc article:nth-child(3) .ico{background:var(--tang);color:#fff}
+.svc .ico .i{width:26px;height:26px}
+.svc h3{font-size:1.55rem}
+.svc p{opacity:.9}
+.svc .go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);padding:.55rem 1rem;border-radius:999px;font-weight:700;font-size:.92rem}
+.svc article:nth-child(3) .go{background:#fff}
+.svc .go:hover{background:#fff;color:var(--plum)}
+
+/* work */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tab{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--plum);background:transparent;border-radius:999px;padding:.6rem 1.1rem;font:700 .95rem var(--body);cursor:pointer;color:var(--plum)}
+.tab[aria-selected=true]{background:var(--plum);color:#fff}
+.grid{columns:3 260px;column-gap:16px}
+.card{break-inside:avoid;margin-bottom:16px;border-radius:20px;overflow:hidden;position:relative;background:#e3dbf0;cursor:zoom-in;border:0;padding:0;width:100%;display:block}
+.card img,.card video{width:100%}
+.card .cap{position:absolute;left:10px;bottom:10px;background:var(--plum);color:#fff;padding:4px 12px;border-radius:99px;font-size:.85rem}
+.empty{border:2px dashed var(--line);border-radius:20px;padding:40px;text-align:center;color:#6e6085}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.reel .card{flex:0 0 min(300px,72vw);aspect-ratio:9/14;scroll-snap-align:start;margin:0}
+.reel .card video{height:100%;object-fit:cover}
+.arrows{display:flex;gap:8px;margin-top:12px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--plum);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--plum)}
+.arrows button:first-child .i{rotate:180deg}
+.band{background:var(--plum);color:#fff;border-radius:44px;margin:0 12px}
+.band .sec-head p{color:#c9bddb}
+
+/* before / after */
+.ba-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.ba{background:var(--grape);border-radius:24px;padding:14px}
+.ba-stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;user-select:none}
+.ba-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-stage .raw{clip-path:inset(0 50% 0 0)}
+.ba-stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
+.ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--tang);z-index:2;pointer-events:none}
+.ba-line::after{content:'⇆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--tang);color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.tag{position:absolute;top:10px;z-index:2;background:rgba(0,0,0,.7);padding:3px 11px;border-radius:99px;font-size:.8rem;pointer-events:none}
+.ba-meta{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 2px;gap:10px}
+.ba-meta button{display:inline-flex;align-items:center;gap:7px;background:var(--tang);color:#fff;border:0;border-radius:99px;padding:.55rem 1.1rem;font:700 .95rem var(--body);cursor:pointer}
+
+/* testimonials */
+.tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tm figure{background:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 0 var(--line)}
+.tm figure:nth-child(3n+1){background:var(--blush)}
+.tm .stars{display:flex;gap:2px;color:var(--tang)}
+.tm .stars .i{fill:currentColor;width:18px;height:18px}
+.tm blockquote{font:600 1.2rem/1.35 var(--display)}
+.tm figcaption{display:flex;align-items:center;gap:12px;margin-top:auto}
+.tm figcaption img,.tm .av{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:800}
+.tm figcaption small{display:block;opacity:.7}
+.tm .shot{padding:0;overflow:hidden;cursor:zoom-in;border:0;border-radius:24px;background:#fff}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.steps div{background:#fff;border-radius:22px;padding:22px;position:relative}
+.steps .n{width:46px;height:46px;border-radius:14px;background:var(--plum);color:#fff;display:grid;place-items:center;margin-bottom:14px}
+.steps .n .i{width:22px;height:22px}
+.steps div:last-child .n{background:var(--tang)}
+.steps h3{font-size:1.2rem;margin-bottom:6px}
+.steps p{font-size:.95rem;color:#5a4c70}
+.agency{margin-top:16px;background:var(--blush);border-radius:22px;padding:20px 24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+
+/* contact */
+.contact{background:linear-gradient(135deg,var(--grape),var(--plum));color:#fff;border-radius:40px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.contact h2{font-size:clamp(2.1rem,4.8vw,3.8rem)}
+.contact .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.soc{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.soc a{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.soc a:hover{background:var(--tang)}
+form{display:grid;gap:12px}
+.f{width:100%;padding:.95rem 1rem;border-radius:14px;border:0;font:500 1rem var(--body);background:#fff;color:var(--plum)}
+textarea.f{min-height:110px;resize:vertical}
+footer{padding:36px 0 110px;text-align:center;color:#6e6085;font-size:.9rem}
+
+/* lightbox */
+dialog{border:0;background:transparent;max-width:96vw;max-height:94vh;padding:0;margin:auto}
+dialog::backdrop{background:rgba(10,5,20,.92)}
+dialog img,dialog video{max-height:88vh;border-radius:14px}
+dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--tang);color:#fff;font-size:1.2rem;cursor:pointer}
+
+/* floating contact */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:grid;gap:10px}
+.fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35);position:relative}
+.fab a .i{width:26px;height:26px}
+.fab .wa::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:ping 2.2s infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.fab .mail{background:var(--tang);color:#fff}
+
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;min-height:0;gap:6px}
+ .proof{grid-template-columns:1fr;margin:26px 0 8px}
+ .stage{width:min(420px,100%);margin-top:6px}
+ .stage .fallback{font-size:6rem}
+ .chip{font-size:.78rem;padding:7px 11px 7px 8px}
+ .chip .ic{width:24px;height:24px}
+ .svc{grid-template-columns:1fr 1fr}
+ .contact{grid-template-columns:1fr}
+ nav .links a:not(.round){display:none}
+ section{padding:64px 0}
+ .band{margin:0 8px;border-radius:32px}
+ .fab a{width:52px;height:52px}
+}
+@media(max-width:560px){.svc,.steps{grid-template-columns:1fr}.svc article{min-height:0}.chip.c1{left:-1%}.chip.c2{right:-1%}}
+@media(prefers-reduced-motion:reduce){.chip,.fab .wa::after{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-design" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></symbol>
+<symbol id="i-motion" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></symbol>
+<symbol id="i-social" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+<symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+</defs></svg>
+
+<header class="hero">
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#top" id="logo">Timayo Visuals</a>
+   <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#proof">Reviews</a><a href="#process">Process</a>
+    <a class="round wa" id="wa-nav" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a></div>
+  </nav>
+  <div class="hero-grid" id="top">
+   <div>
+    <h1>Content that makes people <em>stop scrolling</em> and start buying.</h1>
+    <p class="sub">I'm <b data-c="name">Timayo David</b>, founder of <b data-c="agency">Timayo Visuals</b>. We design brands, animate motion graphics, edit videos and run social media pages for businesses that want to look like the obvious choice.</p>
+    <div class="cta-row">
+     <a class="btn btn-tang" href="#contact">Start your project <svg class="i"><use href="#i-arrow"/></svg></a>
+     <a class="btn btn-ghost" href="#work"><svg class="i"><use href="#i-play"/></svg> Watch my work</a>
+    </div>
+    <div class="proof" id="proof-stats"></div>
+   </div>
+   <div class="stage" id="stage">
+    <div class="halo"></div><div class="ring"></div>
+    <img src="assets/me.jpg" alt="Timayo David" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',textContent:'TD'}))">
+    <div class="chip c1"><span class="ic"><svg class="i"><use href="#i-design"/></svg></span>Graphic design</div>
+    <div class="chip c2"><span class="ic"><svg class="i"><use href="#i-motion"/></svg></span>Motion design</div>
+    <div class="chip c3"><span class="ic"><svg class="i"><use href="#i-video"/></svg></span>Video editing</div>
+    <div class="chip c4"><span class="ic"><svg class="i"><use href="#i-social"/></svg></span>Social media</div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="services"><div class="wrap">
+ <div class="sec-head"><h2>Four ways I help your brand get seen</h2><p>Pick one, or let us handle all of it so everything looks and sounds like one brand.</p></div>
+ <div class="svc">
+  <article><div class="ico"><svg class="i"><use href="#i-design"/></svg></div><h3>Graphic design</h3><p>Logos, flyers, social posts, brand kits and ads that look sharp everywhere.</p><a class="go" href="#work" data-tab="design">View designs <svg class="i"><use href="#i-arrow"/></svg></a></article>
+  <article><div class="ico"><svg class="i"><use href="#i-motion"/></svg></div><h3>Motion design</h3><p>Animated logos, promos and ad creatives that move people to act.</p><a class="go" href="#work" data-tab="motion">Watch the reel <svg class="i"><use href="#i-arrow"/></svg></a></article>
+  <article><div class="ico"><svg class="i"><use href="#i-video"/></svg></div><h3>Video editing</h3><p>Raw footage in, scroll-stopping edits out. Reels, ads, YouTube and events.</p><a class="go" href="#ba">Before &amp; after <svg class="i"><use href="#i-arrow"/></svg></a></article>
+  <article><div class="ico"><svg class="i"><use href="#i-social"/></svg></div><h3>Social media management</h3><p>Content planning, posting and consistency so your page never goes quiet.</p><a class="go" href="#contact">Get started <svg class="i"><use href="#i-arrow"/></svg></a></article>
+ </div>
+</div></section>
+
+<section id="work" style="padding-top:20px"><div class="wrap">
+ <div class="sec-head"><h2>Recent work</h2><p>Tap anything to view it full size.</p></div>
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="design" aria-selected="true"><svg class="i"><use href="#i-image"/></svg>Static designs</button>
+  <button class="tab" role="tab" data-tab="motion" aria-selected="false"><svg class="i"><use href="#i-motion"/></svg>Motion reel</button>
+  <button class="tab" role="tab" data-tab="video" aria-selected="false"><svg class="i"><use href="#i-video"/></svg>Video edits</button>
+ </div>
+ <div id="panel"></div>
+</div></section>
+
+<section id="ba" class="band"><div class="wrap">
+ <div class="sec-head"><h2>Raw footage vs. final edit</h2><p>Drag the line to compare. Press play to watch both together.</p></div>
+ <div class="ba-list" id="ba-list"></div>
+</div></section>
+
+<section id="proof" hidden><div class="wrap">
+ <div class="sec-head"><h2>What clients say after working with us</h2><p>Real feedback from real projects.</p></div>
+ <div class="tm" id="tm"></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <div class="sec-head"><h2>Working with me is fast and simple</h2><p>No confusion and no wasted time. You always know what happens next.</p></div>
+ <div class="steps">
+  <div><span class="n"><svg class="i"><use href="#i-target"/></svg></span><h3>Tell me your goal</h3><p>Message me what you sell and who you want to reach.</p></div>
+  <div><span class="n"><svg class="i"><use href="#i-phone"/></svg></span><h3>We get on a call</h3><p>A quick conversation so we are aligned on what you want.</p></div>
+  <div><span class="n"><svg class="i"><use href="#i-edit"/></svg></span><h3>I draft the concept</h3><p>You see the direction, plus my tips to make it work harder.</p></div>
+  <div><span class="n"><svg class="i"><use href="#i-zap"/></svg></span><h3>I get to work</h3><p>You get exactly what you requested, on the delivery time we agreed.</p></div>
+  <div><span class="n"><svg class="i"><use href="#i-send"/></svg></span><h3>You publish</h3><p>Files ready for every platform, or we post for you.</p></div>
+ </div>
+ <div class="agency"><div><b data-c="agency">Timayo Visuals</b><br>Small job? You work with me directly. Bigger campaign? My agency team of designers, editors and marketers joins in.</div><a class="btn btn-dark" href="#contact">Tell us what you need <svg class="i"><use href="#i-arrow"/></svg></a></div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+ <div class="contact">
+  <div>
+   <h2>Ready to make your brand impossible to ignore?</h2>
+   <p style="margin-top:16px;max-width:30em;opacity:.88">Tell me what you need. I reply fast, and we agree on a delivery time before I start.</p>
+   <div class="btns">
+    <a class="btn btn-tang" id="wa" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg> Chat on WhatsApp</a>
+    <a class="btn btn-ghost" id="mail"><svg class="i"><use href="#i-mail"/></svg> Email me</a>
+   </div>
+   <div class="soc" id="social"></div>
+  </div>
+  <form id="form">
+   <input class="f" name="name" placeholder="Your name" required>
+   <select class="f" name="need"><option>Graphic design</option><option>Motion design</option><option>Video editing</option><option>Social media management</option><option>A bit of everything</option></select>
+   <input class="f" name="when" placeholder="When do you need it? (e.g. tomorrow, this week)">
+   <textarea class="f" name="msg" placeholder="What are you working on?" required></textarea>
+   <button class="btn btn-tang" type="submit"><svg class="i"><use href="#i-wa"/></svg> Send on WhatsApp</button>
+  </form>
+ </div>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> <span data-c="agency">Timayo Visuals</span>. Portfolio of <span data-c="name">Timayo David</span>.</footer>
+
+<div class="fab"><a class="mail" id="mail2" aria-label="Email me"><svg class="i"><use href="#i-mail"/></svg></a><a class="wa" id="wa2" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a></div>
+<dialog id="lb"><button class="x" aria-label="Close">✕</button><div id="lbc"></div></dialog>
+
+<script>
+/* ====== EDIT THIS BLOCK: your details ====== */
+const CONFIG={
+ name:"Timayo David",
+ agency:"Timayo Visuals",
+ /* Add testimonials here, or from /admin. Only add REAL ones.
+    Example: {quote:"He delivered ahead of time and the reel got us 3 new clients.",name:"Client Name",role:"CEO, Brand Name",photo:""} */
+ testimonials:[],
+ email:"you@example.com",
+ whatsapp:"2348000000000",   // country code + number, no + or spaces
+ socials:[["Instagram","https://instagram.com/yourhandle"],["Behance","https://behance.net/yourhandle"],["LinkedIn","https://linkedin.com/in/yourhandle"]],
+ /* the three boxes under the hero text: [big text, small text, icon: clock | image | phone | star | zap] */
+ stats:[["Under 24hrs","delivery on agreed deadlines","clock"],["50+","projects delivered","image"],["1 call","to align on your goal","phone"]]
+};
+/* =========================================== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+$$('[data-c=name]').forEach(e=>e.textContent=CONFIG.name);
+$$('[data-c=agency]').forEach(e=>e.textContent=CONFIG.agency);
+$('#logo').textContent=CONFIG.agency;$('#yr').textContent=new Date().getFullYear();
+document.title=CONFIG.name+' | '+CONFIG.agency+' | Design, Motion & Video';
+const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
+const hi=waLink("Hi "+CONFIG.name+", I saw your portfolio and I'd like to work with you.");
+['#wa','#wa2','#wa-nav'].forEach(s=>$(s).href=hi);
+['#mail','#mail2'].forEach(s=>$(s).href='mailto:'+CONFIG.email);
+$('#social').innerHTML=CONFIG.socials.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}">${ic(n.toLowerCase().includes('insta')?'insta':'link')}</a>`).join('');
+$('#proof-stats').innerHTML=CONFIG.stats.map(([a,b,i])=>`<div>${ic(i)}<span><b>${a}</b><small>${b}</small></span></div>`).join('');
+$('#form').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
+ window.open(waLink(`Hi ${CONFIG.name}, my name is ${d.name}.\nI need: ${d.need}\n${d.when?'Timeline: '+d.when+'\n':''}Project: ${d.msg}`),'_blank')};
+
+/* hero: gentle pointer parallax */
+const st=$('#stage');
+if(matchMedia('(hover:hover)').matches)document.addEventListener('mousemove',e=>{
+ const x=(e.clientX/innerWidth-.5)*2,y=(e.clientY/innerHeight-.5)*2;
+ $('.halo',st).style.transform=`translate(${x*14}px,${y*10}px)`;
+ $$('.chip',st).forEach((c,i)=>c.style.transform=`translate(${x*(8+i*3)}px,${y*(6+i*2)}px)`)});
+
+let works=[],tab='design';
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch('/api/works').then(r=>r.json()).then(w=>{works=Array.isArray(w)?w:[]}).catch(()=>{}).finally(()=>{render();renderBA();renderTM()});
+
+function card(w){
+ const media=w.type==='design'?`<img loading="lazy" src="${esc(w.url)}" alt="${esc(w.title)}">`:`<video muted loop playsinline preload="metadata" src="${esc(w.url)}#t=0.5"></video>`;
+ return `<button class="card" data-id="${w.id}">${media}${w.title?`<span class="cap">${esc(w.title)}</span>`:''}</button>`;
+}
+function render(){
+ const items=works.filter(w=>w.type===tab),p=$('#panel');
+ if(!items.length){p.innerHTML='<div class="empty">New work is being added here. Message me and I will send samples straight away.</div>';return}
+ if(tab==='motion'){
+  p.innerHTML=`<div class="reel" id="reel">${items.map(card).join('')}</div>
+  <div class="arrows"><button aria-label="Previous" data-d="-1">${ic('arrow')}</button><button aria-label="Next" data-d="1">${ic('arrow')}</button></div>`;
+  $$('[data-d]',p).forEach(b=>b.onclick=()=>$('#reel').scrollBy({left:b.dataset.d*320,behavior:'smooth'}));
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.6});
+  $$('video',p).forEach(v=>io.observe(v));
+ } else {
+  p.innerHTML=`<div class="grid">${items.map(card).join('')}</div>`;
+  if(tab==='video')$$('.card',p).forEach(c=>{c.onmouseenter=()=>$('video',c).play().catch(()=>{});c.onmouseleave=()=>$('video',c).pause()});
+ }
+ $$('.card',p).forEach(c=>c.onclick=()=>open(works.find(w=>w.id===c.dataset.id)));
+}
+$$('.tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
+function setTab(x){tab=x;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===x));render()}
+$$('.svc a[data-tab]').forEach(a=>a.addEventListener('click',()=>setTab(a.dataset.tab)));
+
+const lb=$('#lb');
+function open(w){if(!w)return;$('#lbc').innerHTML=w.type==='design'?`<img src="${esc(w.url)}" alt="${esc(w.title)}">`:`<video src="${esc(w.url)}" controls autoplay playsinline></video>`;lb.showModal()}
+lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))lb.close()};
+lb.onclose=()=>{$('#lbc').innerHTML=''};
+
+function renderTM(){
+ const list=[...CONFIG.testimonials.map((t,i)=>({...t,id:'c'+i,type:'testimonial'})),...works.filter(w=>w.type==='testimonial'||w.type==='testimonialshot')];
+ if(!list.length)return;
+ $('#proof').hidden=false;
+ $('#tm').innerHTML=list.map(t=>t.type==='testimonialshot'?`<button class="shot" data-id="${t.id}" aria-label="Open client message"><img loading="lazy" src="${esc(t.url)}" alt="Client message${t.name?' from '+esc(t.name):''}"></button>`:
+ `<figure><div class="stars">${ic('star').repeat(5)}</div><blockquote>“${esc(t.quote)}”</blockquote><figcaption>${t.photo?`<img src="${esc(t.photo)}" alt="">`:`<span class="av">${esc((t.name||'?')[0])}</span>`}<span><b>${esc(t.name)}</b><small>${esc(t.role)}</small></span></figcaption></figure>`).join('');
+ $$('#tm .shot').forEach(b=>b.onclick=()=>open({type:'design',url:list.find(t=>t.id===b.dataset.id).url,title:'Client message'}));
+}
+
+function renderBA(){
+ const items=works.filter(w=>w.type==='beforeafter'),l=$('#ba-list');
+ if(!items.length){l.innerHTML='<div class="empty" style="grid-column:1/-1;border-color:#5a3d8a;color:#c9bddb">Before and after edits are coming soon.</div>';return}
+ l.innerHTML=items.map(w=>`<div class="ba"><div class="ba-stage">
+  <video class="fin" src="${esc(w.url)}#t=0.1" muted loop playsinline preload="metadata"></video>
+  <video class="raw" src="${esc(w.before)}#t=0.1" muted loop playsinline preload="metadata"></video>
+  <span class="tag" style="left:10px">Raw</span><span class="tag" style="right:10px">Final</span>
+  <div class="ba-line"></div><input type="range" min="0" max="100" value="50" aria-label="Compare raw and final"></div>
+  <div class="ba-meta"><b>${esc(w.title)}</b><button>${ic('play')} Play both</button></div></div>`).join('');
+ $$('.ba').forEach(b=>{
+  const f=$('.fin',b),r=$('.raw',b),rg=$('input',b),ln=$('.ba-line',b),btn=$('button',b);
+  rg.oninput=()=>{r.style.clipPath=`inset(0 ${100-rg.value}% 0 0)`;ln.style.left=rg.value+'%'};
+  btn.onclick=()=>{if(f.paused){r.currentTime=f.currentTime;f.play();r.play();btn.innerHTML=ic('pause')+' Pause'}else{f.pause();r.pause();btn.innerHTML=ic('play')+' Play both'}};
+  f.ontimeupdate=()=>{if(Math.abs(r.currentTime-f.currentTime)>.25)r.currentTime=f.currentTime};
+ });
+}
+</script>
+</body>
+</html>
