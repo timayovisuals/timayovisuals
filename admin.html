@@ -84,6 +84,7 @@ textarea.in{min-height:100px;resize:vertical}
   </div>
   <label class="drop" id="drop"><span id="dropT">Tap to choose a file</span><small id="dropS"></small><input type="file" id="file"></label>
   <div class="prev" id="prev"></div>
+  <label id="existWrap" hidden>Add to an existing project (optional)<select class="in" id="exist"></select></label>
   <label id="titleWrap"><span id="titleL">Title (optional)</span><input class="in" id="title"></label>
   <button class="btn" id="go">Upload</button>
   <div class="bar" id="bar"><i></i></div>
@@ -109,13 +110,15 @@ const P={image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5
  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  shot:'<rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/>'};
 const T={
- design:{n:'Static design',ic:'image',b:'Image',cls:'img',accept:'image/*',multi:true,h:'Choose one or more images (JPG, PNG, WebP). You can pick many at once.',drop:'Choose images',tl:'Title (optional)'},
- motion:{n:'Motion design',ic:'motion',b:'Video',cls:'',accept:'video/*',multi:true,h:'Choose a video (MP4 works best). Vertical 9:16 looks best in the reel. Under 50MB loads fastest.',drop:'Choose videos',tl:'Title (optional)'},
- video:{n:'Video edit',ic:'video',b:'Video',cls:'',accept:'video/*',multi:true,h:'Choose your finished edit (MP4 works best). Under 50MB loads fastest.',drop:'Choose videos',tl:'Title (optional)'},
- social:{n:'Social media result',ic:'social',b:'Image or video',cls:'img',accept:'image/*,video/*',multi:true,h:'Screenshots of growth, insights, comments or results, or a short video of a page you manage.',drop:'Choose images or videos',tl:'Short caption (optional), e.g. “+3,200 followers in 30 days”'},
+ design:{n:'Static design',ic:'image',b:'Image',cls:'img',accept:'image/*',multi:true,h:'Pick all the designs made for ONE brand. They go into a single project on your site, under the brand name you type below.',drop:'Choose images',tl:'Brand or project name'},
+ motion:{n:'Motion design',ic:'motion',b:'Video',cls:'',accept:'video/*',multi:true,h:'Pick all the motion videos for ONE brand. They go into a single project. Vertical 9:16 looks best. Under 50MB each loads fastest.',drop:'Choose videos',tl:'Brand or project name'},
+ video:{n:'Video edit',ic:'video',b:'Video',cls:'',accept:'video/*',multi:true,h:'Pick all the video edits for ONE brand. They go into a single project. MP4 works best, under 50MB each.',drop:'Choose videos',tl:'Brand or project name'},
+ social:{n:'Social media result',ic:'social',b:'Image or video',cls:'img',accept:'image/*,video/*',multi:true,h:'Screenshots of growth, insights or results, or short videos, for ONE client page. They go into a single project.',drop:'Choose images or videos',tl:'Client or page name, e.g. Zara Foods growth'},
  testimonialshot:{n:'Client review (screenshot)',ic:'shot',b:'Image',cls:'img',accept:'image/*',multi:true,h:'Upload a screenshot of a WhatsApp, DM or email where a client praised your work.',drop:'Choose screenshots',tl:'Client name (optional)'},
  testimonial:{n:'Client review (text)',ic:'chat',b:'Text',cls:'txt',accept:'image/*',multi:false,text:true,h:'Type what the client said. A photo of the client is optional.',drop:'Choose client photo (optional)',tl:null}
 };
+const isProj=k=>['design','motion','video','social'].includes(k);
+const filesOf=w=>(w.files&&w.files.length?w.files:[{url:w.url,kind:w.kind||(w.type==='motion'||w.type==='video'?'video':'image')}]).map(f=>({url:f.url,kind:f.kind||(w.type==='motion'||w.type==='video'?'video':'image')}));
 let pw=sessionStorage.getItem('pw')||'',sel='design',files=[],works=[],filter='all';
 const say=(t,c='')=>{const m=$('#msg');m.textContent=t;m.className=c};
 const getWorks=()=>fetch('/api/works').then(r=>r.json()).catch(()=>[]);
@@ -146,8 +149,16 @@ function pick(k){
  $('#dropT').textContent=t.drop;$('#dropS').textContent=t.multi?'Tap here to browse your phone or computer':'Tap here to browse';$('#drop').classList.remove('has');
  $('#textFields').hidden=!t.text;$('#titleWrap').hidden=!t.tl;if(t.tl)$('#titleL').textContent=t.tl;
  $('#go').textContent=t.text?'Add this review':t.b==='Video'?'Upload video':t.b==='Image'?'Upload image':'Upload';
+ $('#existWrap').hidden=!isProj(k);$('#exist').value='';fillExist();
  $('#prev').innerHTML='';say('');
 }
+function fillExist(){
+ const cur=$('#exist').value,opts=works.filter(w=>w.type===sel&&isProj(sel));
+ $('#exist').innerHTML='<option value="">Start a new project</option>'+opts.map(w=>`<option value="${w.id}">${esc(w.title)} (${filesOf(w).length})</option>`).join('');
+ $('#exist').value=opts.some(w=>w.id===cur)?cur:'';
+ $('#titleWrap').hidden=!T[sel].tl||!!$('#exist').value;
+}
+$('#exist').onchange=()=>fillExist();
 $('#file').onchange=e=>{
  files=[...e.target.files];const pv=$('#prev');pv.innerHTML='';
  files.forEach(f=>{const d=document.createElement('div');
@@ -161,41 +172,53 @@ const up=(f,i,n)=>upload(f.name,f,{access:'public',handleUploadUrl:'/api/upload'
  onUploadProgress:p=>{$('#bar i').style.width=((i+(p.percentage||0)/100)/n*100)+'%'}});
 
 $('#go').onclick=async()=>{
- const t=T[sel];
+ const t=T[sel],proj=isProj(sel),exist=proj?$('#exist').value:'',title=($('#title').value||'').trim();
  if(t.text&&(!$('#quote').value.trim()||!$('#cname').value.trim()))return say('Add what the client said and their name.','err');
  if(!t.text&&!files.length)return say('Choose '+(t.b==='Video'?'a video':t.b==='Image'?'an image':'a file')+' first.','err');
+ if(proj&&!exist&&!title)return say('Type the brand or project name first.','err');
  $('#go').disabled=true;$('#bar').style.display='block';$('#bar i').style.width='0';
  try{
-  const items=[],n=files.length||1,title=($('#title').value||'').trim();
+  const n=files.length||1,items=[],done=[];
   if(t.text){
    let photo='';if(files[0]){say('Uploading photo…');photo=(await up(files[0],0,1)).url}
    items.push({id:Date.now()+'-t',type:'testimonial',quote:$('#quote').value.trim(),name:$('#cname').value.trim(),role:$('#crole').value.trim(),photo});
-  } else for(let i=0;i<files.length;i++){
-   const f=files[i];say(`Uploading ${i+1} of ${files.length}… keep this page open.`);
-   const r=await up(f,i,n);
-   items.push({id:Date.now()+'-'+i,type:sel,kind:f.type.startsWith('video')?'video':'image',title:sel==='testimonialshot'?'':title,name:sel==='testimonialshot'?title:'',url:r.url});
+  } else {
+   for(let i=0;i<files.length;i++){
+    const f=files[i];say(`Uploading ${i+1} of ${files.length}… keep this page open.`);
+    const r=await up(f,i,n);done.push({url:r.url,kind:f.type.startsWith('video')?'video':'image'});
+   }
+   if(proj){if(!exist)items.push({id:String(Date.now()),type:sel,title,kind:done[0].kind,url:done[0].url,files:done})}
+   else done.forEach((d,i)=>items.push({id:Date.now()+'-'+i,type:sel,kind:d.kind,title:'',name:title,url:d.url}));
   }
   say('Saving to your site…');
-  const fresh=await getWorks();
-  const r=await fetch('/api/works',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,works:[...items.reverse(),...fresh]})});
+  let list=await getWorks();
+  if(proj&&exist)list=list.map(w=>w.id===exist?{...w,files:[...filesOf(w),...done]}:w);
+  const r=await fetch('/api/works',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,works:[...items.reverse(),...list]})});
   if(!r.ok)throw new Error((await r.json()).error||'Could not save');
-  say('Done! It is now live on your site.','ok');
-  pick(sel);$('#title').value='';$('#quote').value='';$('#cname').value='';$('#crole').value='';
-  say('Done! It is now live on your site.','ok');await load();
- }catch(e){say('Something went wrong: '+e.message,'err')}
+  files=[];$('#file').value='';$('#prev').innerHTML='';$('#drop').classList.remove('has');$('#dropT').textContent=t.drop;
+  $('#title').value='';$('#quote').value='';$('#cname').value='';$('#crole').value='';$('#exist').value='';
+  await load();say('Done! It is now live on your site.','ok');
+ }catch(e){
+  let hint='';
+  try{const d=await fetch('/api/upload').then(r=>r.json());
+   if(!d.blobStoreConnected)hint=' The Blob store is not connected to this project yet. In Vercel, open Storage, connect your Blob store to the project, then Redeploy.';
+   else if(!d.adminPasswordSet)hint=' ADMIN_PASSWORD is not set in Vercel. Add it, then Redeploy.';
+   else hint=' Blob and password look fine. Try a smaller file, or check Vercel > Logs for /api/upload.';
+  }catch{hint=' The upload function could not be reached. Check that the api folder was uploaded to GitHub.'}
+  say('Something went wrong: '+e.message+'.'+hint,'err')}
  $('#go').disabled=false;$('#bar').style.display='none';
 };
 
-async function load(){works=await getWorks();draw()}
+async function load(){works=await getWorks();fillExist();draw()}
 function draw(){
  const present=[...new Set(works.map(w=>w.type))].filter(k=>T[k]);
  $('#chips').innerHTML=[['all','All ('+works.length+')'],...present.map(k=>[k,T[k].n])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('');
  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;draw()});
  const items=works.filter(w=>T[w.type]&&(filter==='all'||w.type===filter));
  $('#list').innerHTML=items.length?items.map(w=>{
-  const vid=w.type==='motion'||w.type==='video'||w.kind==='video';
-  const th=w.type==='testimonial'?`“${esc((w.quote||'').slice(0,90))}”`:vid?`<video src="${esc(w.url)}#t=0.5" muted preload="metadata"></video>`:`<img loading="lazy" src="${esc(w.url)}" alt="">`;
-  return `<div class="item"><div class="thumb">${th}</div><div class="meta"><b>${esc(w.title||w.name||T[w.type].n)}</b><span style="color:#6e6085">${T[w.type].n}</span><button class="del" data-id="${w.id}">Remove</button></div></div>`}).join(''):'<p class="hint">Nothing here yet.</p>';
+  const fs=filesOf(w),vid=fs[0].kind==='video';
+  const th=w.type==='testimonial'?`“${esc((w.quote||'').slice(0,90))}”`:vid?`<video src="${esc(fs[0].url)}#t=0.5" muted preload="metadata"></video>`:`<img loading="lazy" src="${esc(fs[0].url)}" alt="">`;
+  return `<div class="item"><div class="thumb">${th}</div><div class="meta"><b>${esc(w.title||w.name||T[w.type].n)}</b><span style="color:#6e6085">${T[w.type].n}${isProj(w.type)?' · '+fs.length+' file'+(fs.length>1?'s':''):''}</span><button class="del" data-id="${w.id}">Remove</button></div></div>`}).join(''):'<p class="hint">Nothing here yet.</p>';
  document.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{
   if(!confirm('Remove this from your site?'))return;
   const fresh=(await getWorks()).filter(w=>w.id!==b.dataset.id);
