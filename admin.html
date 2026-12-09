@@ -5,7 +5,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--plum:#1b0f2e;--grape:#34185a;--tang:#ff6a2b;--blush:#ffe1d1;--paper:#f5f1fa;--line:rgba(27,15,46,.15)}
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--plum);line-height:1.5;padding:20px 16px 60px}
 h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1}
 .page{max-width:900px;margin:auto}
@@ -118,7 +119,7 @@ const T={
  testimonial:{n:'Client review (text)',ic:'chat',b:'Text',cls:'txt',accept:'image/*',multi:false,text:true,h:'Type what the client said. A photo of the client is optional.',drop:'Choose client photo (optional)',tl:null}
 };
 const isProj=k=>['design','motion','video','social'].includes(k);
-const filesOf=w=>(w.files&&w.files.length?w.files:[{url:w.url,kind:w.kind||(w.type==='motion'||w.type==='video'?'video':'image')}]).map(f=>({url:f.url,kind:f.kind||(w.type==='motion'||w.type==='video'?'video':'image')}));
+const filesOf=w=>(w.files&&w.files.length?w.files:[{url:w.url,kind:w.kind||(w.type==='motion'||w.type==='video'?'video':'image')}]).map(f=>({url:f.url,w:f.w,h:f.h,kind:f.kind||(w.type==='motion'||w.type==='video'?'video':'image')}));
 let pw=sessionStorage.getItem('pw')||'',sel='design',files=[],works=[],filter='all';
 const say=(t,c='')=>{const m=$('#msg');m.textContent=t;m.className=c};
 const getWorks=()=>fetch('/api/works').then(r=>r.json()).catch(()=>[]);
@@ -168,6 +169,11 @@ $('#file').onchange=e=>{
  $('#drop').classList.toggle('has',files.length>0);
  $('#dropT').textContent=files.length?files.length+' file'+(files.length>1?'s':'')+' selected':T[sel].drop;
 };
+const dims=f=>new Promise(res=>{
+ const u=URL.createObjectURL(f),done=v=>{URL.revokeObjectURL(u);res(v)};setTimeout(()=>done({}),5000);
+ if(f.type.startsWith('video')){const v=document.createElement('video');v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>done({w:v.videoWidth,h:v.videoHeight});v.onerror=()=>done({});v.src=u}
+ else{const i=new Image();i.onload=()=>done({w:i.naturalWidth,h:i.naturalHeight});i.onerror=()=>done({});i.src=u}
+});
 const up=(f,i,n)=>upload(f.name,f,{access:'public',handleUploadUrl:'/api/upload',clientPayload:pw,multipart:f.size>20e6,
  onUploadProgress:p=>{$('#bar i').style.width=((i+(p.percentage||0)/100)/n*100)+'%'}});
 
@@ -185,7 +191,7 @@ $('#go').onclick=async()=>{
   } else {
    for(let i=0;i<files.length;i++){
     const f=files[i];say(`Uploading ${i+1} of ${files.length}… keep this page open.`);
-    const r=await up(f,i,n);done.push({url:r.url,kind:f.type.startsWith('video')?'video':'image'});
+    const d=await dims(f);const r=await up(f,i,n);done.push({url:r.url,kind:f.type.startsWith('video')?'video':'image',...d});
    }
    if(proj){if(!exist)items.push({id:String(Date.now()),type:sel,title,kind:done[0].kind,url:done[0].url,files:done})}
    else done.forEach((d,i)=>items.push({id:Date.now()+'-'+i,type:sel,kind:d.kind,title:'',name:title,url:d.url}));
