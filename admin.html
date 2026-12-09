@@ -1,64 +1,205 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Admin</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Admin | Upload your work</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{font-family:system-ui,sans-serif;background:#f6f5ff;color:#0a0b1e;margin:0;padding:20px}
-main{max-width:720px;margin:auto}
-h1{margin:0 0 4px}.box{background:#fff;border:2px solid #0a0b1e;border-radius:18px;padding:20px;margin:16px 0;display:grid;gap:12px}
-input,select,button{font:inherit;padding:.8rem 1rem;border-radius:12px;border:2px solid #0a0b1e;background:#fff}
-button{background:#2338ff;color:#fff;font-weight:700;cursor:pointer;border-color:#2338ff}
-button.del{background:#ff5d5d;border-color:#ff5d5d;padding:.4rem .8rem}
-label{font-weight:700;display:grid;gap:6px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ddd;padding:8px 0}
-#msg{font-weight:700}
-</style></head><body><main>
-<h1>Portfolio admin</h1><p>Upload new work. It appears on your site straight away.</p>
-<div class="box"><label>Password<input type="password" id="pw" autocomplete="current-password"></label></div>
-<div class="box">
- <label>Type<select id="type">
-  <option value="design">Static design (image)</option>
-  <option value="motion">Motion reel (video)</option>
-  <option value="video">Video edit (video)</option>
-  <option value="beforeafter">Before / after edit (2 videos)</option>
-  <option value="testimonial">Testimonial (text)</option>
-  <option value="testimonialshot">Testimonial (screenshot of chat/review)</option></select></label>
- <label id="wt">Title<input id="title" placeholder="e.g. Brand promo for Zara Foods"></label>
- <label id="wq" hidden>Client quote<textarea id="quote" rows="4" style="font:inherit;padding:.8rem;border-radius:12px;border:2px solid #0a0b1e"></textarea></label>
- <label id="wn" hidden>Client name<input id="cname"></label>
- <label id="wr" hidden>Role and company<input id="crole" placeholder="CEO, Brand Name"></label>
- <label id="wf"><span id="l1">Final file</span><input type="file" id="f1" accept="image/*,video/*"></label>
- <label id="w2" hidden>Raw footage (before)<input type="file" id="f2" accept="video/*"></label>
- <button id="go">Upload and publish</button><div id="msg"></div>
+:root{--plum:#1b0f2e;--grape:#34185a;--tang:#ff6a2b;--blush:#ffe1d1;--paper:#f5f1fa;--line:rgba(27,15,46,.15)}
+*{box-sizing:border-box;margin:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--plum);line-height:1.5;padding:20px 16px 60px}
+h1,h2{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1}
+.page{max-width:900px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.top h1{font-size:1.9rem}
+.top a,.link{color:var(--grape);font-weight:700;font-size:.95rem;background:none;border:0;cursor:pointer;font-family:inherit}
+.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:18px}
+.card h2{font-size:1.35rem;margin-bottom:4px}
+.card .hint{color:#6e6085;font-size:.95rem;margin-bottom:16px}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font-size:.85rem;font-weight:700;margin-right:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.tile{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;display:grid;gap:8px;align-content:start}
+.tile svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:1rem}
+.tile[aria-pressed=true]{border-color:var(--tang);background:var(--blush)}
+.badge{justify-self:start;font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--plum);color:#fff}
+.badge.img{background:var(--tang)}
+.badge.txt{background:#6e6085}
+label{display:grid;gap:6px;font-weight:700;margin-bottom:14px}
+.in{width:100%;padding:.9rem 1rem;border-radius:14px;border:2px solid var(--line);font-size:1rem;font-weight:500;font-family:inherit;background:#fff;color:var(--plum)}
+.in:focus{outline:none;border-color:var(--tang)}
+textarea.in{min-height:100px;resize:vertical}
+.drop{border:2px dashed var(--tang);background:#fff7f2;border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer;display:block;font-weight:700;margin-bottom:14px}
+.drop small{display:block;font-weight:400;color:#6e6085;margin-top:4px}
+.drop input{display:none}
+.drop.has{background:var(--blush)}
+.prev{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:14px}
+.prev div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:.75rem;text-align:center;padding:6px;word-break:break-all}
+.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{width:100%;padding:1rem;border-radius:999px;border:0;background:var(--tang);color:#fff;font-size:1.05rem;font-weight:700;font-family:inherit;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:wait}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:14px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--tang);transition:width .2s}
+#msg{margin-top:12px;font-weight:700}
+#msg.err{color:#c4161c}#msg.ok{color:#0b7a3b}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:2px solid var(--plum);background:#fff;border-radius:99px;padding:.4rem .9rem;font-size:.88rem;font-weight:700;font-family:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--plum);color:#fff}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.thumb{aspect-ratio:1;background:var(--plum);position:relative;color:#fff;display:grid;place-items:center;padding:10px;font-size:.8rem;text-align:center;overflow:hidden}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item .meta{padding:8px 10px;font-size:.82rem;display:grid;gap:6px}
+.item .meta b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.del{border:0;background:#ffe3e3;color:#c4161c;font-size:.82rem;font-weight:700;font-family:inherit;border-radius:10px;padding:.4rem;cursor:pointer}
+.lock{max-width:420px;margin:12vh auto 0}
+#gmsg{color:#c4161c}
+[hidden]{display:none!important}
+@media(max-width:520px){.card{padding:18px}.tiles{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="page">
+
+<div id="gate" class="lock card">
+ <h1 style="font-size:1.8rem;margin-bottom:6px">Admin login</h1>
+ <p class="hint">Enter the password you set in Vercel (ADMIN_PASSWORD).</p>
+ <label>Password<input class="in" type="password" id="pw" autocomplete="current-password"></label>
+ <button class="btn" id="unlock">Unlock</button><div id="gmsg" style="margin-top:12px;font-weight:700"></div>
 </div>
-<div class="box"><b>Your uploads</b><div id="list">Loading…</div></div>
-</main>
+
+<div id="app" hidden>
+ <div class="top"><h1>Upload your work</h1><div><a href="/" target="_blank">View site</a> &nbsp; <button class="link" id="out">Log out</button></div></div>
+
+ <div class="card">
+  <h2><span class="step">1</span>What are you uploading?</h2>
+  <p class="hint">Pick one. The tag shows whether it needs an image, a video or just text.</p>
+  <div class="tiles" id="tiles"></div>
+ </div>
+
+ <div class="card">
+  <h2><span class="step">2</span><span id="s2t">Add your file</span></h2>
+  <p class="hint" id="s2h"></p>
+  <div id="textFields" hidden>
+   <label>What the client said<textarea class="in" id="quote" placeholder="Paste their message"></textarea></label>
+   <label>Client name<input class="in" id="cname"></label>
+   <label>Role and company (optional)<input class="in" id="crole" placeholder="CEO, Brand Name"></label>
+  </div>
+  <label class="drop" id="drop"><span id="dropT">Tap to choose a file</span><small id="dropS"></small><input type="file" id="file"></label>
+  <div class="prev" id="prev"></div>
+  <label id="titleWrap"><span id="titleL">Title (optional)</span><input class="in" id="title"></label>
+  <button class="btn" id="go">Upload</button>
+  <div class="bar" id="bar"><i></i></div>
+  <div id="msg" role="status"></div>
+ </div>
+
+ <div class="card">
+  <h2><span class="step">3</span>What's on your site</h2>
+  <p class="hint">Tap Remove to take something off the site.</p>
+  <div class="chips" id="chips"></div>
+  <div class="list" id="list"></div>
+ </div>
+</div>
+</div>
+
 <script type="module">
 import { upload } from 'https://esm.sh/@vercel/blob@0.27.0/client';
-const $=s=>document.querySelector(s);let works=[];
-$('#pw').value=sessionStorage.getItem('pw')||'';
-$('#pw').oninput=e=>sessionStorage.setItem('pw',e.target.value);
-$('#type').onchange=()=>{const t=$('#type').value,b=t==='beforeafter',tx=t==='testimonial';$('#w2').hidden=!b;$('#l1').textContent=b?'Final edit (after)':tx?'Client photo (optional)':'Final file';
- $('#wt').hidden=tx||t==='testimonialshot';['#wq','#wn','#wr'].forEach(s=>$(s).hidden=!tx);$('#wf').hidden=false};
-const say=t=>$('#msg').textContent=t;
-async function load(){works=await fetch('/api/works').then(r=>r.json()).catch(()=>[]);draw()}
-function draw(){$('#list').innerHTML=works.length?works.map(w=>`<div class="row"><span>${w.type}: ${w.title||w.name||'Untitled'}</span><button class="del" data-id="${w.id}">Delete</button></div>`).join(''):'Nothing uploaded yet.';
- document.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this item?'))return;works=works.filter(w=>w.id!==b.dataset.id);await save();draw()})}
-async function save(){const r=await fetch('/api/works',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pw').value,works})});if(!r.ok)throw new Error((await r.json()).error||'Save failed')}
-const up=f=>upload(f.name,f,{access:'public',handleUploadUrl:'/api/upload',clientPayload:$('#pw').value,multipart:f.size>20e6});
+const $=s=>document.querySelector(s);
+const P={image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+ motion:'<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+ video:'<rect x="2" y="4" width="15" height="16" rx="2"/><polygon points="22 7 17 12 22 17 22 7"/>',
+ social:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ shot:'<rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/>'};
+const T={
+ design:{n:'Static design',ic:'image',b:'Image',cls:'img',accept:'image/*',multi:true,h:'Choose one or more images (JPG, PNG, WebP). You can pick many at once.',drop:'Choose images',tl:'Title (optional)'},
+ motion:{n:'Motion design',ic:'motion',b:'Video',cls:'',accept:'video/*',multi:true,h:'Choose a video (MP4 works best). Vertical 9:16 looks best in the reel. Under 50MB loads fastest.',drop:'Choose videos',tl:'Title (optional)'},
+ video:{n:'Video edit',ic:'video',b:'Video',cls:'',accept:'video/*',multi:true,h:'Choose your finished edit (MP4 works best). Under 50MB loads fastest.',drop:'Choose videos',tl:'Title (optional)'},
+ social:{n:'Social media result',ic:'social',b:'Image or video',cls:'img',accept:'image/*,video/*',multi:true,h:'Screenshots of growth, insights, comments or results, or a short video of a page you manage.',drop:'Choose images or videos',tl:'Short caption (optional), e.g. “+3,200 followers in 30 days”'},
+ testimonialshot:{n:'Client review (screenshot)',ic:'shot',b:'Image',cls:'img',accept:'image/*',multi:true,h:'Upload a screenshot of a WhatsApp, DM or email where a client praised your work.',drop:'Choose screenshots',tl:'Client name (optional)'},
+ testimonial:{n:'Client review (text)',ic:'chat',b:'Text',cls:'txt',accept:'image/*',multi:false,text:true,h:'Type what the client said. A photo of the client is optional.',drop:'Choose client photo (optional)',tl:null}
+};
+let pw=sessionStorage.getItem('pw')||'',sel='design',files=[],works=[],filter='all';
+const say=(t,c='')=>{const m=$('#msg');m.textContent=t;m.className=c};
+const getWorks=()=>fetch('/api/works').then(r=>r.json()).catch(()=>[]);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function unlock(p){
+ $('#gmsg').textContent='';
+ try{const r=await fetch('/api/works',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:p,check:true})});
+  if(!r.ok)throw new Error();pw=p;sessionStorage.setItem('pw',p);$('#gate').hidden=true;$('#app').hidden=false;init()}
+ catch{$('#gmsg').textContent='Wrong password, or ADMIN_PASSWORD is not set in Vercel yet.';sessionStorage.removeItem('pw')}
+}
+$('#unlock').onclick=()=>unlock($('#pw').value);
+$('#pw').onkeydown=e=>{if(e.key==='Enter')unlock($('#pw').value)};
+$('#out').onclick=()=>{sessionStorage.removeItem('pw');location.reload()};
+if(pw)unlock(pw);
+
+function init(){drawTiles();pick('design');load()}
+function drawTiles(){
+ $('#tiles').innerHTML=Object.entries(T).map(([k,t])=>`<button class="tile" data-k="${k}" aria-pressed="false"><svg viewBox="0 0 24 24">${P[t.ic]}</svg><b>${t.n}</b><span class="badge ${t.cls}">${t.b}</span></button>`).join('');
+ document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+}
+function pick(k){
+ sel=k;const t=T[k];files=[];$('#file').value='';
+ document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ $('#s2t').textContent='Add your '+(t.text?'review':t.b.toLowerCase().includes('video')&&!t.b.includes('image')?'video':t.b==='Image'?'image':'file');
+ $('#s2h').textContent=t.h;
+ $('#file').accept=t.accept;$('#file').multiple=t.multi;
+ $('#dropT').textContent=t.drop;$('#dropS').textContent=t.multi?'Tap here to browse your phone or computer':'Tap here to browse';$('#drop').classList.remove('has');
+ $('#textFields').hidden=!t.text;$('#titleWrap').hidden=!t.tl;if(t.tl)$('#titleL').textContent=t.tl;
+ $('#go').textContent=t.text?'Add this review':t.b==='Video'?'Upload video':t.b==='Image'?'Upload image':'Upload';
+ $('#prev').innerHTML='';say('');
+}
+$('#file').onchange=e=>{
+ files=[...e.target.files];const pv=$('#prev');pv.innerHTML='';
+ files.forEach(f=>{const d=document.createElement('div');
+  if(f.type.startsWith('image')){const i=document.createElement('img');i.src=URL.createObjectURL(f);d.append(i)}
+  else d.textContent='🎬 '+f.name+' ('+Math.round(f.size/1048576)+'MB)';
+  pv.append(d)});
+ $('#drop').classList.toggle('has',files.length>0);
+ $('#dropT').textContent=files.length?files.length+' file'+(files.length>1?'s':'')+' selected':T[sel].drop;
+};
+const up=(f,i,n)=>upload(f.name,f,{access:'public',handleUploadUrl:'/api/upload',clientPayload:pw,multipart:f.size>20e6,
+ onUploadProgress:p=>{$('#bar i').style.width=((i+(p.percentage||0)/100)/n*100)+'%'}});
+
 $('#go').onclick=async()=>{
- const type=$('#type').value,f1=$('#f1').files[0],f2=$('#f2').files[0];
- if(type==='testimonial'&&(!$('#quote').value||!$('#cname').value))return say('Add the quote and client name.');
- if(type!=='testimonial'&&(!f1||(type==='beforeafter'&&!f2)))return say('Choose the file'+(type==='beforeafter'?'s':'')+' first.');
- $('#go').disabled=true;
+ const t=T[sel];
+ if(t.text&&(!$('#quote').value.trim()||!$('#cname').value.trim()))return say('Add what the client said and their name.','err');
+ if(!t.text&&!files.length)return say('Choose '+(t.b==='Video'?'a video':t.b==='Image'?'an image':'a file')+' first.','err');
+ $('#go').disabled=true;$('#bar').style.display='block';$('#bar i').style.width='0';
  try{
-  say('Uploading… keep this page open.');
-  const a=f1?await up(f1):{url:''};let before;
-  if(type==='beforeafter'){say('Uploading raw footage…');before=(await up(f2)).url}
-  const item=type==='testimonial'?{id:String(Date.now()),type,quote:$('#quote').value,name:$('#cname').value,role:$('#crole').value,photo:a.url}:{id:String(Date.now()),type,title:$('#title').value,url:a.url,...(before?{before}:{})};
-  works=await fetch('/api/works').then(r=>r.json()).catch(()=>works);
-  works.unshift(item);await save();draw();
-  say('Published ✓ Refresh your site to see it.');$('#f1').value='';$('#f2').value='';$('#title').value='';$('#quote').value='';$('#cname').value='';$('#crole').value='';
- }catch(e){say('Error: '+e.message)}
- $('#go').disabled=false};
-load();
+  const items=[],n=files.length||1,title=($('#title').value||'').trim();
+  if(t.text){
+   let photo='';if(files[0]){say('Uploading photo…');photo=(await up(files[0],0,1)).url}
+   items.push({id:Date.now()+'-t',type:'testimonial',quote:$('#quote').value.trim(),name:$('#cname').value.trim(),role:$('#crole').value.trim(),photo});
+  } else for(let i=0;i<files.length;i++){
+   const f=files[i];say(`Uploading ${i+1} of ${files.length}… keep this page open.`);
+   const r=await up(f,i,n);
+   items.push({id:Date.now()+'-'+i,type:sel,kind:f.type.startsWith('video')?'video':'image',title:sel==='testimonialshot'?'':title,name:sel==='testimonialshot'?title:'',url:r.url});
+  }
+  say('Saving to your site…');
+  const fresh=await getWorks();
+  const r=await fetch('/api/works',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,works:[...items.reverse(),...fresh]})});
+  if(!r.ok)throw new Error((await r.json()).error||'Could not save');
+  say('Done! It is now live on your site.','ok');
+  pick(sel);$('#title').value='';$('#quote').value='';$('#cname').value='';$('#crole').value='';
+  say('Done! It is now live on your site.','ok');await load();
+ }catch(e){say('Something went wrong: '+e.message,'err')}
+ $('#go').disabled=false;$('#bar').style.display='none';
+};
+
+async function load(){works=await getWorks();draw()}
+function draw(){
+ const present=[...new Set(works.map(w=>w.type))].filter(k=>T[k]);
+ $('#chips').innerHTML=[['all','All ('+works.length+')'],...present.map(k=>[k,T[k].n])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('');
+ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{filter=c.dataset.f;draw()});
+ const items=works.filter(w=>T[w.type]&&(filter==='all'||w.type===filter));
+ $('#list').innerHTML=items.length?items.map(w=>{
+  const vid=w.type==='motion'||w.type==='video'||w.kind==='video';
+  const th=w.type==='testimonial'?`“${esc((w.quote||'').slice(0,90))}”`:vid?`<video src="${esc(w.url)}#t=0.5" muted preload="metadata"></video>`:`<img loading="lazy" src="${esc(w.url)}" alt="">`;
+  return `<div class="item"><div class="thumb">${th}</div><div class="meta"><b>${esc(w.title||w.name||T[w.type].n)}</b><span style="color:#6e6085">${T[w.type].n}</span><button class="del" data-id="${w.id}">Remove</button></div></div>`}).join(''):'<p class="hint">Nothing here yet.</p>';
+ document.querySelectorAll('.del').forEach(b=>b.onclick=async()=>{
+  if(!confirm('Remove this from your site?'))return;
+  const fresh=(await getWorks()).filter(w=>w.id!==b.dataset.id);
+  const r=await fetch('/api/works',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw,works:fresh})});
+  if(r.ok){works=fresh;draw()}else alert('Could not remove. Try again.')});
+}
 </script></body></html>
