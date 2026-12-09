@@ -1,9 +1,10 @@
 import { put, list } from '@vercel/blob';
+import { blobToken } from './_token.js';
 
 const KEY = 'works.json';
 
 async function read() {
-  const { blobs } = await list({ prefix: KEY });
+  const { blobs } = await list({ prefix: KEY, token: blobToken() });
   const b = blobs.find((x) => x.pathname === KEY);
   if (!b) return [];
   const r = await fetch(b.url + '?t=' + Date.now());
@@ -27,7 +28,8 @@ export default async function handler(req, res) {
         addRandomSuffix: false,
         allowOverwrite: true,
         contentType: 'application/json',
-        cacheControlMaxAge: 0
+        cacheControlMaxAge: 0,
+        token: blobToken()
       });
       return res.status(200).json({ ok: true });
     }
