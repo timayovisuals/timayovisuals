@@ -17,10 +17,11 @@ export default async function handler(req, res) {
       return res.status(200).json(await read());
     }
     if (req.method === 'POST') {
-      const { password, works } = req.body || {};
+      const { password, works, check } = req.body || {};
       if (!process.env.ADMIN_PASSWORD || password !== process.env.ADMIN_PASSWORD) {
         return res.status(401).json({ error: 'Wrong password' });
       }
+      if (check) return res.status(200).json({ ok: true });
       await put(KEY, JSON.stringify(works || []), {
         access: 'public',
         addRandomSuffix: false,
