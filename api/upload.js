@@ -1,17 +1,20 @@
 import { handleUpload } from '@vercel/blob/client';
+import { blobToken, blobVarNames } from './_token.js';
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     return res.status(200).json({
-      blobStoreConnected: !!process.env.BLOB_READ_WRITE_TOKEN,
+      blobStoreConnected: !!blobToken(),
+      blobVariablesFound: blobVarNames(),
       adminPasswordSet: !!process.env.ADMIN_PASSWORD
     });
   }
   try {
-    if (!process.env.BLOB_READ_WRITE_TOKEN) throw new Error('Blob store is not connected to this project');
+    if (!blobToken()) throw new Error('Blob store is not connected to this project');
     const json = await handleUpload({
       body: req.body,
       request: req,
+      token: blobToken(),
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         if (!process.env.ADMIN_PASSWORD || clientPayload !== process.env.ADMIN_PASSWORD) {
           throw new Error('Wrong password');
