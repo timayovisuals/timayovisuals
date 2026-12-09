@@ -40,8 +40,8 @@ nav .logo{font:800 1.35rem var(--display)}
 nav .links{display:flex;gap:1.6rem;align-items:center}
 nav .links a:not(.round){font-weight:500;opacity:.9}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:20px 0 0;min-height:calc(100svh - 80px);position:relative;z-index:2}
-.hero h1{font-size:clamp(2.5rem,5.8vw,5.2rem);font-weight:800}
-.hero h1 em{font-style:normal;color:var(--tang)}
+.hero h1{font-size:clamp(2.6rem,6vw,5.4rem);font-weight:800}
+
 .hero p.sub{font-size:clamp(1.05rem,1.7vw,1.25rem);max-width:33em;margin:22px 0 28px;color:rgba(255,255,255,.82)}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px;margin:34px 0 40px}
@@ -99,21 +99,6 @@ section{padding:90px 0}
 .arrows{display:flex;gap:8px;margin-top:12px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--plum);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--plum)}
 .arrows button:first-child .i{rotate:180deg}
-.band{background:var(--plum);color:#fff;border-radius:44px;margin:0 12px}
-.band .sec-head p{color:#c9bddb}
-
-/* before / after */
-.ba-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
-.ba{background:var(--grape);border-radius:24px;padding:14px}
-.ba-stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;user-select:none}
-.ba-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ba-stage .raw{clip-path:inset(0 50% 0 0)}
-.ba-stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;margin:0}
-.ba-line{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--tang);z-index:2;pointer-events:none}
-.ba-line::after{content:'⇆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--tang);color:#fff;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700}
-.tag{position:absolute;top:10px;z-index:2;background:rgba(0,0,0,.7);padding:3px 11px;border-radius:99px;font-size:.8rem;pointer-events:none}
-.ba-meta{display:flex;justify-content:space-between;align-items:center;padding:12px 6px 2px;gap:10px}
-.ba-meta button{display:inline-flex;align-items:center;gap:7px;background:var(--tang);color:#fff;border:0;border-radius:99px;padding:.55rem 1.1rem;font:700 .95rem var(--body);cursor:pointer}
 
 /* testimonials */
 .tm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
@@ -165,20 +150,24 @@ dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radiu
 
 @media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
- .hero-grid{grid-template-columns:1fr;min-height:0;gap:6px}
- .proof{grid-template-columns:1fr;margin:26px 0 8px}
- .stage{width:min(420px,100%);margin-top:6px}
+ .hero-grid{grid-template-columns:1fr;min-height:0;gap:0;padding-top:0}
+ .stage{order:-1;width:min(440px,100%);margin-bottom:-64px}
+ .stage img,.stage .fallback{-webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 98%);mask-image:linear-gradient(to bottom,#000 58%,transparent 98%)}
+ .stage .halo{inset:12% 0 10%}.stage .ring{display:none}
  .stage .fallback{font-size:6rem}
+ .hero-grid>div:first-child{position:relative;z-index:3}
+ .proof{grid-template-columns:1fr;margin:26px 0 40px}
  .chip{font-size:.78rem;padding:7px 11px 7px 8px}
  .chip .ic{width:24px;height:24px}
+ .chip.c3,.chip.c4{display:none}
+ .chip.c1{left:2%;top:10%}.chip.c2{right:2%;top:22%}
  .svc{grid-template-columns:1fr 1fr}
  .contact{grid-template-columns:1fr}
  nav .links a:not(.round){display:none}
  section{padding:64px 0}
- .band{margin:0 8px;border-radius:32px}
  .fab a{width:52px;height:52px}
 }
-@media(max-width:560px){.svc,.steps{grid-template-columns:1fr}.svc article{min-height:0}.chip.c1{left:-1%}.chip.c2{right:-1%}}
+@media(max-width:560px){.svc,.steps{grid-template-columns:1fr}.svc article{min-height:0}}
 @media(prefers-reduced-motion:reduce){.chip,.fab .wa::after{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -209,14 +198,14 @@ dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radiu
 <header class="hero">
  <div class="wrap">
   <nav>
-   <a class="logo" href="#top" id="logo">Timayo Visuals</a>
+   <a class="logo" href="#top" id="logo">Timayo David</a>
    <div class="links"><a href="#work">Work</a><a href="#services">Services</a><a href="#proof">Reviews</a><a href="#process">Process</a>
     <a class="round wa" id="wa-nav" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a></div>
   </nav>
   <div class="hero-grid" id="top">
    <div>
-    <h1>Content that makes people <em>stop scrolling</em> and start buying.</h1>
-    <p class="sub">I'm <b data-c="name">Timayo David</b>, founder of <b data-c="agency">Timayo Visuals</b>. We design brands, animate motion graphics, edit videos and run social media pages for businesses that want to look like the obvious choice.</p>
+    <h1>Hi, I'm <span data-c="name">Timayo David</span>.</h1>
+    <p class="sub">I'm a graphic designer, motion designer, video editor and social media manager. Through <b data-c="agency">Timayo Visuals</b>, my team and I help brands look sharp, get noticed and win more customers.</p>
     <div class="cta-row">
      <a class="btn btn-tang" href="#contact">Start your project <svg class="i"><use href="#i-arrow"/></svg></a>
      <a class="btn btn-ghost" href="#work"><svg class="i"><use href="#i-play"/></svg> Watch my work</a>
@@ -241,8 +230,8 @@ dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radiu
  <div class="svc">
   <article><div class="ico"><svg class="i"><use href="#i-design"/></svg></div><h3>Graphic design</h3><p>Logos, flyers, social posts, brand kits and ads that look sharp everywhere.</p><a class="go" href="#work" data-tab="design">View designs <svg class="i"><use href="#i-arrow"/></svg></a></article>
   <article><div class="ico"><svg class="i"><use href="#i-motion"/></svg></div><h3>Motion design</h3><p>Animated logos, promos and ad creatives that move people to act.</p><a class="go" href="#work" data-tab="motion">Watch the reel <svg class="i"><use href="#i-arrow"/></svg></a></article>
-  <article><div class="ico"><svg class="i"><use href="#i-video"/></svg></div><h3>Video editing</h3><p>Raw footage in, scroll-stopping edits out. Reels, ads, YouTube and events.</p><a class="go" href="#ba">Before &amp; after <svg class="i"><use href="#i-arrow"/></svg></a></article>
-  <article><div class="ico"><svg class="i"><use href="#i-social"/></svg></div><h3>Social media management</h3><p>Content planning, posting and consistency so your page never goes quiet.</p><a class="go" href="#contact">Get started <svg class="i"><use href="#i-arrow"/></svg></a></article>
+  <article><div class="ico"><svg class="i"><use href="#i-video"/></svg></div><h3>Video editing</h3><p>Raw footage in, scroll-stopping edits out. Reels, ads, YouTube and events.</p><a class="go" href="#work" data-tab="video">Watch edits <svg class="i"><use href="#i-arrow"/></svg></a></article>
+  <article><div class="ico"><svg class="i"><use href="#i-social"/></svg></div><h3>Social media management</h3><p>Content planning, posting and consistency so your page never goes quiet.</p><a class="go" href="#work" data-tab="social">See results <svg class="i"><use href="#i-arrow"/></svg></a></article>
  </div>
 </div></section>
 
@@ -252,13 +241,9 @@ dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radiu
   <button class="tab" role="tab" data-tab="design" aria-selected="true"><svg class="i"><use href="#i-image"/></svg>Static designs</button>
   <button class="tab" role="tab" data-tab="motion" aria-selected="false"><svg class="i"><use href="#i-motion"/></svg>Motion reel</button>
   <button class="tab" role="tab" data-tab="video" aria-selected="false"><svg class="i"><use href="#i-video"/></svg>Video edits</button>
+  <button class="tab" role="tab" data-tab="social" aria-selected="false"><svg class="i"><use href="#i-social"/></svg>Social media results</button>
  </div>
  <div id="panel"></div>
-</div></section>
-
-<section id="ba" class="band"><div class="wrap">
- <div class="sec-head"><h2>Raw footage vs. final edit</h2><p>Drag the line to compare. Press play to watch both together.</p></div>
- <div class="ba-list" id="ba-list"></div>
 </div></section>
 
 <section id="proof" hidden><div class="wrap">
@@ -316,14 +301,14 @@ const CONFIG={
  whatsapp:"2348000000000",   // country code + number, no + or spaces
  socials:[["Instagram","https://instagram.com/yourhandle"],["Behance","https://behance.net/yourhandle"],["LinkedIn","https://linkedin.com/in/yourhandle"]],
  /* the three boxes under the hero text: [big text, small text, icon: clock | image | phone | star | zap] */
- stats:[["Under 24hrs","delivery on agreed deadlines","clock"],["50+","projects delivered","image"],["1 call","to align on your goal","phone"]]
+ stats:[["From under 24hrs","delivery time depends on your project","clock"],["50+","projects delivered","image"],["1 call","to align on your goal","phone"]]
 };
 /* =========================================== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
 $$('[data-c=name]').forEach(e=>e.textContent=CONFIG.name);
 $$('[data-c=agency]').forEach(e=>e.textContent=CONFIG.agency);
-$('#logo').textContent=CONFIG.agency;$('#yr').textContent=new Date().getFullYear();
+$('#logo').textContent=CONFIG.name;$('#yr').textContent=new Date().getFullYear();
 document.title=CONFIG.name+' | '+CONFIG.agency+' | Design, Motion & Video';
 const waLink=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 const hi=waLink("Hi "+CONFIG.name+", I saw your portfolio and I'd like to work with you.");
@@ -343,10 +328,11 @@ if(matchMedia('(hover:hover)').matches)document.addEventListener('mousemove',e=>
 
 let works=[],tab='design';
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-fetch('/api/works').then(r=>r.json()).then(w=>{works=Array.isArray(w)?w:[]}).catch(()=>{}).finally(()=>{render();renderBA();renderTM()});
+fetch('/api/works').then(r=>r.json()).then(w=>{works=Array.isArray(w)?w:[]}).catch(()=>{}).finally(()=>{render();renderTM()});
 
+const isVid=w=>w.type==='motion'||w.type==='video'||w.kind==='video';
 function card(w){
- const media=w.type==='design'?`<img loading="lazy" src="${esc(w.url)}" alt="${esc(w.title)}">`:`<video muted loop playsinline preload="metadata" src="${esc(w.url)}#t=0.5"></video>`;
+ const media=!isVid(w)?`<img loading="lazy" src="${esc(w.url)}" alt="${esc(w.title)}">`:`<video muted loop playsinline preload="metadata" src="${esc(w.url)}#t=0.5"></video>`;
  return `<button class="card" data-id="${w.id}">${media}${w.title?`<span class="cap">${esc(w.title)}</span>`:''}</button>`;
 }
 function render(){
@@ -360,7 +346,7 @@ function render(){
   $$('video',p).forEach(v=>io.observe(v));
  } else {
   p.innerHTML=`<div class="grid">${items.map(card).join('')}</div>`;
-  if(tab==='video')$$('.card',p).forEach(c=>{c.onmouseenter=()=>$('video',c).play().catch(()=>{});c.onmouseleave=()=>$('video',c).pause()});
+  $$('.card',p).forEach(c=>{const v=$('video',c);if(v){c.onmouseenter=()=>v.play().catch(()=>{});c.onmouseleave=()=>v.pause()}});
  }
  $$('.card',p).forEach(c=>c.onclick=()=>open(works.find(w=>w.id===c.dataset.id)));
 }
@@ -369,7 +355,7 @@ function setTab(x){tab=x;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.
 $$('.svc a[data-tab]').forEach(a=>a.addEventListener('click',()=>setTab(a.dataset.tab)));
 
 const lb=$('#lb');
-function open(w){if(!w)return;$('#lbc').innerHTML=w.type==='design'?`<img src="${esc(w.url)}" alt="${esc(w.title)}">`:`<video src="${esc(w.url)}" controls autoplay playsinline></video>`;lb.showModal()}
+function open(w){if(!w)return;$('#lbc').innerHTML=!isVid(w)?`<img src="${esc(w.url)}" alt="${esc(w.title)}">`:`<video src="${esc(w.url)}" controls autoplay playsinline></video>`;lb.showModal()}
 lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))lb.close()};
 lb.onclose=()=>{$('#lbc').innerHTML=''};
 
@@ -382,22 +368,6 @@ function renderTM(){
  $$('#tm .shot').forEach(b=>b.onclick=()=>open({type:'design',url:list.find(t=>t.id===b.dataset.id).url,title:'Client message'}));
 }
 
-function renderBA(){
- const items=works.filter(w=>w.type==='beforeafter'),l=$('#ba-list');
- if(!items.length){l.innerHTML='<div class="empty" style="grid-column:1/-1;border-color:#5a3d8a;color:#c9bddb">Before and after edits are coming soon.</div>';return}
- l.innerHTML=items.map(w=>`<div class="ba"><div class="ba-stage">
-  <video class="fin" src="${esc(w.url)}#t=0.1" muted loop playsinline preload="metadata"></video>
-  <video class="raw" src="${esc(w.before)}#t=0.1" muted loop playsinline preload="metadata"></video>
-  <span class="tag" style="left:10px">Raw</span><span class="tag" style="right:10px">Final</span>
-  <div class="ba-line"></div><input type="range" min="0" max="100" value="50" aria-label="Compare raw and final"></div>
-  <div class="ba-meta"><b>${esc(w.title)}</b><button>${ic('play')} Play both</button></div></div>`).join('');
- $$('.ba').forEach(b=>{
-  const f=$('.fin',b),r=$('.raw',b),rg=$('input',b),ln=$('.ba-line',b),btn=$('button',b);
-  rg.oninput=()=>{r.style.clipPath=`inset(0 ${100-rg.value}% 0 0)`;ln.style.left=rg.value+'%'};
-  btn.onclick=()=>{if(f.paused){r.currentTime=f.currentTime;f.play();r.play();btn.innerHTML=ic('pause')+' Pause'}else{f.pause();r.pause();btn.innerHTML=ic('play')+' Play both'}};
-  f.ontimeupdate=()=>{if(Math.abs(r.currentTime-f.currentTime)>.25)r.currentTime=f.currentTime};
- });
-}
 </script>
 </body>
 </html>
