@@ -88,14 +88,21 @@ section{padding:90px 0}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .tab{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--plum);background:transparent;border-radius:999px;padding:.6rem 1.1rem;font:700 .95rem var(--body);cursor:pointer;color:var(--plum)}
 .tab[aria-selected=true]{background:var(--plum);color:#fff}
-.grid{columns:3 260px;column-gap:16px}
-.card{break-inside:avoid;margin-bottom:16px;border-radius:20px;overflow:hidden;position:relative;background:#e3dbf0;cursor:zoom-in;border:0;padding:0;width:100%;display:block}
-.card img,.card video{width:100%}
-.card .cap{position:absolute;left:10px;bottom:10px;background:var(--plum);color:#fff;padding:4px 12px;border-radius:99px;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px 18px}
+.pc{position:relative;padding:0 12px 12px 0}
+.pc.multi::before,.pc.multi::after{content:'';position:absolute;border-radius:22px;z-index:0;inset:0 12px 12px 0}
+.pc.multi::before{background:#d6c8ea;transform:translate(6px,6px)}
+.pc.multi::after{background:#e6dcf3;transform:translate(12px,12px)}
+.card{position:relative;z-index:1;display:block;width:100%;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#d9cdea;cursor:pointer;border:0;padding:0;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.card img,.card video{width:100%;height:100%;object-fit:cover}
+.card .ov{position:absolute;inset:auto 0 0 0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(27,15,46,.88));color:#fff;text-align:left;display:grid;gap:6px;justify-items:start}
+.card .ov b{font:700 1.08rem var(--display)}
+.card .cnt{background:var(--tang);color:#fff;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:99px}
 .empty{border:2px dashed var(--line);border-radius:20px;padding:40px;text-align:center;color:#6e6085}
-.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
-.reel .card{flex:0 0 min(300px,72vw);aspect-ratio:9/14;scroll-snap-align:start;margin:0}
-.reel .card video{height:100%;object-fit:cover}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.reel .pc{flex:0 0 min(300px,72vw);aspect-ratio:9/14;scroll-snap-align:start}
+.reel .card{aspect-ratio:auto;height:100%}
 .arrows{display:flex;gap:8px;margin-top:12px}
 .arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--plum);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--plum)}
 .arrows button:first-child .i{rotate:180deg}
@@ -134,11 +141,27 @@ form{display:grid;gap:12px}
 textarea.f{min-height:110px;resize:vertical}
 footer{padding:36px 0 110px;text-align:center;color:#6e6085;font-size:.9rem}
 
-/* lightbox */
-dialog{border:0;background:transparent;max-width:96vw;max-height:94vh;padding:0;margin:auto}
-dialog::backdrop{background:rgba(10,5,20,.92)}
-dialog img,dialog video{max-height:88vh;border-radius:14px}
-dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:var(--tang);color:#fff;font-size:1.2rem;cursor:pointer}
+/* project viewer */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(14,7,26,.98);color:#fff}
+dialog[open]{display:flex}
+dialog::backdrop{background:#0e071a}
+.vw{display:flex;flex-direction:column;width:100%;height:100%}
+.vtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top))}
+.vtop b{font:700 1.25rem var(--display);display:block}
+.vtop small{opacity:.7}
+.x{width:46px;height:46px;border-radius:50%;border:0;background:var(--tang);color:#fff;font-size:1.2rem;cursor:pointer;flex:none}
+.vstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 64px}
+#vm{width:100%;height:100%;display:grid;place-items:center;min-height:0}
+#vm img,#vm video{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px}
+.nav{position:absolute;top:50%;translate:0 -50%;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:grid;place-items:center}
+.nav.prev{left:8px}.nav.prev .i{rotate:180deg}.nav.next{right:8px}
+.nav:hover{background:var(--tang)}
+.vthumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;padding-bottom:calc(12px + env(safe-area-inset-bottom));justify-content:center}
+.vthumbs button{flex:0 0 64px;height:64px;border-radius:12px;overflow:hidden;border:2px solid transparent;padding:0;background:#34185a;cursor:pointer;opacity:.6}
+.vthumbs button[aria-current=true]{border-color:var(--tang);opacity:1}
+.vthumbs img,.vthumbs video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.vw.single .nav,.vw.single .vthumbs{display:none}
+@media(max-width:700px){.vstage{padding:0 10px}.nav{width:40px;height:40px;background:rgba(0,0,0,.45)}}
 
 /* floating contact */
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:grid;gap:10px}
@@ -287,7 +310,11 @@ dialog .x{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radiu
 <footer>© <span id="yr"></span> <span data-c="agency">Timayo Visuals</span>. Portfolio of <span data-c="name">Timayo David</span>.</footer>
 
 <div class="fab"><a class="mail" id="mail2" aria-label="Email me"><svg class="i"><use href="#i-mail"/></svg></a><a class="wa" id="wa2" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a></div>
-<dialog id="lb"><button class="x" aria-label="Close">✕</button><div id="lbc"></div></dialog>
+<dialog id="lb"><div class="vw" id="vw">
+ <div class="vtop"><div><b id="vt"></b><small id="vc"></small></div><button class="x" aria-label="Close">✕</button></div>
+ <div class="vstage"><button class="nav prev" aria-label="Previous"><svg class="i"><use href="#i-arrow"/></svg></button><div id="vm"></div><button class="nav next" aria-label="Next"><svg class="i"><use href="#i-arrow"/></svg></button></div>
+ <div class="vthumbs" id="vth"></div>
+</div></dialog>
 
 <script>
 /* ====== EDIT THIS BLOCK: your details ====== */
@@ -331,9 +358,12 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 fetch('/api/works').then(r=>r.json()).then(w=>{works=Array.isArray(w)?w:[]}).catch(()=>{}).finally(()=>{render();renderTM()});
 
 const isVid=w=>w.type==='motion'||w.type==='video'||w.kind==='video';
+const filesOf=w=>(w.files&&w.files.length?w.files:[{url:w.url,kind:isVid(w)?'video':'image'}]).map(f=>({url:f.url,kind:f.kind||(w.type==='motion'||w.type==='video'?'video':'image')}));
+const NOUN={design:'designs',motion:'videos',video:'videos',social:'items'};
+const media=(f,alt='')=>f.kind==='video'?`<video muted loop playsinline preload="metadata" src="${esc(f.url)}#t=0.5"></video>`:`<img loading="lazy" src="${esc(f.url)}" alt="${esc(alt)}">`;
 function card(w){
- const media=!isVid(w)?`<img loading="lazy" src="${esc(w.url)}" alt="${esc(w.title)}">`:`<video muted loop playsinline preload="metadata" src="${esc(w.url)}#t=0.5"></video>`;
- return `<button class="card" data-id="${w.id}">${media}${w.title?`<span class="cap">${esc(w.title)}</span>`:''}</button>`;
+ const fs=filesOf(w),n=fs.length;
+ return `<div class="pc${n>1?' multi':''}"><button class="card" data-id="${w.id}" aria-label="Open ${esc(w.title)}">${media(fs[0],w.title)}<span class="ov"><b>${esc(w.title||'')}</b>${n>1?`<span class="cnt">${n} ${NOUN[w.type]||'items'}</span>`:''}</span></button></div>`;
 }
 function render(){
  const items=works.filter(w=>w.type===tab),p=$('#panel');
@@ -348,16 +378,30 @@ function render(){
   p.innerHTML=`<div class="grid">${items.map(card).join('')}</div>`;
   $$('.card',p).forEach(c=>{const v=$('video',c);if(v){c.onmouseenter=()=>v.play().catch(()=>{});c.onmouseleave=()=>v.pause()}});
  }
- $$('.card',p).forEach(c=>c.onclick=()=>open(works.find(w=>w.id===c.dataset.id)));
+ $$('.card',p).forEach(c=>c.onclick=()=>openProject(works.find(w=>w.id===c.dataset.id)));
 }
 $$('.tab').forEach(t=>t.onclick=()=>setTab(t.dataset.tab));
 function setTab(x){tab=x;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===x));render()}
 $$('.svc a[data-tab]').forEach(a=>a.addEventListener('click',()=>setTab(a.dataset.tab)));
 
-const lb=$('#lb');
-function open(w){if(!w)return;$('#lbc').innerHTML=!isVid(w)?`<img src="${esc(w.url)}" alt="${esc(w.title)}">`:`<video src="${esc(w.url)}" controls autoplay playsinline></video>`;lb.showModal()}
-lb.onclick=e=>{if(e.target===lb||e.target.classList.contains('x'))lb.close()};
-lb.onclose=()=>{$('#lbc').innerHTML=''};
+/* project viewer: arrows, swipe, thumbnails */
+const lb=$('#lb');let V={files:[],i:0,title:''};
+function openProject(w){if(!w)return;V={files:filesOf(w),i:0,title:w.title||w.name||'',type:w.type};showV(true);lb.showModal()}
+function showV(rebuild){
+ const f=V.files[V.i],n=V.files.length;
+ $('#vw').classList.toggle('single',n<2);
+ $('#vm').innerHTML=f.kind==='video'?`<video src="${esc(f.url)}" controls autoplay playsinline></video>`:`<img src="${esc(f.url)}" alt="${esc(V.title)}">`;
+ $('#vt').textContent=V.title;$('#vc').textContent=n>1?`${V.i+1} of ${n}`:'';
+ if(rebuild)$('#vth').innerHTML=V.files.map((x,i)=>`<button data-i="${i}" aria-label="Show ${i+1}">${x.kind==='video'?`<video muted preload="metadata" src="${esc(x.url)}#t=0.5"></video>`:`<img src="${esc(x.url)}" alt="">`}</button>`).join('');
+ $$('#vth button').forEach((b,i)=>{b.setAttribute('aria-current',i===V.i);b.onclick=()=>{V.i=i;showV()};if(i===V.i)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})});
+}
+const step=d=>{const n=V.files.length;if(n<2)return;V.i=(V.i+d+n)%n;showV()};
+$('.prev',lb).onclick=()=>step(-1);$('.next',lb).onclick=()=>step(1);
+$('.x',lb).onclick=()=>lb.close();
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let tx=0;$('.vstage',lb).addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('.vstage',lb).addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)},{passive:true});
+lb.onclose=()=>{$('#vm').innerHTML=''};
 
 function renderTM(){
  const list=[...CONFIG.testimonials.map((t,i)=>({...t,id:'c'+i,type:'testimonial'})),...works.filter(w=>w.type==='testimonial'||w.type==='testimonialshot')];
@@ -365,7 +409,7 @@ function renderTM(){
  $('#proof').hidden=false;
  $('#tm').innerHTML=list.map(t=>t.type==='testimonialshot'?`<button class="shot" data-id="${t.id}" aria-label="Open client message"><img loading="lazy" src="${esc(t.url)}" alt="Client message${t.name?' from '+esc(t.name):''}"></button>`:
  `<figure><div class="stars">${ic('star').repeat(5)}</div><blockquote>“${esc(t.quote)}”</blockquote><figcaption>${t.photo?`<img src="${esc(t.photo)}" alt="">`:`<span class="av">${esc((t.name||'?')[0])}</span>`}<span><b>${esc(t.name)}</b><small>${esc(t.role)}</small></span></figcaption></figure>`).join('');
- $$('#tm .shot').forEach(b=>b.onclick=()=>open({type:'design',url:list.find(t=>t.id===b.dataset.id).url,title:'Client message'}));
+ $$('#tm .shot').forEach(b=>b.onclick=()=>openProject({title:'Client message',files:[{url:list.find(t=>t.id===b.dataset.id).url,kind:'image'}]}));
 }
 
 </script>
